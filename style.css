@@ -2,6 +2,7 @@
 * {
   box-sizing: border-box;
 }
+
 body {
   --primary: #fff;
   --secondary: #050840;
@@ -17,12 +18,18 @@ body {
   font-size: 1rem;
   background: var(--secondary);
 }
-h1, h2, p, a {
+
+h1,
+h2,
+p,
+a {
   color: var(--primary)
 }
+
 li {
   font-size: 2em;
   display: inline-block;
+
   a {
     display: inline-block;
     margin: 0.2em;
@@ -33,7 +40,9 @@ li {
     border-radius: var(--pill);
     font-weight: normal;
     text-decoration: none;
-    &:hover, &:focus {
+
+    &:hover,
+    &:focus {
       color: var(--primary);
       border-color: var(--primary);
     }
@@ -62,25 +71,49 @@ a[href="#design"] {
   0% {
     transform: scale(1, 1) translateY(0);
   }
+
   10% {
     transform: scale(1.1, 0.9) translateY(0);
   }
+
   30% {
     transform: scale(0.9, 1.1) translateY(-5rem) rotate(10deg);
   }
+
   50% {
     transform: scale(1.05, 0.95) translateY(0);
   }
+
   57% {
     transform: scale(1, 1) translateY(-0.5rem) rotate(-2deg);
   }
+
   64% {
     transform: scale(1, 1) translateY(0);
   }
+
   100% {
     transform: scale(1, 1) translateY(0);
   }
 }
 
+.scaleAnimation {
+  animation-name: scale;
+  animation-duration: 0.8s;
+
+  animation-iteration-count: 1;
+
+}
+
 
 /* Hieronder komen jouw animaties en stijlen */
+
+@keyframes scale {
+  0%, 100% {
+    scale: 1 1;
+  }
+
+  50% {
+    scale: 0.5 0.75;
+  }
+}
