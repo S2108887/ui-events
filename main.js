@@ -45,6 +45,11 @@ const translateAnimationHandler = makeSimpleToggleFunction("translateAnimation")
 andLink.addEventListener("click", translateAnimationHandler)
 andLink.addEventListener("animationend", translateAnimationHandler)
 
+const developmentLink = document.querySelector('a[href="#development"]')
+const shakeAnimationHandler = makeSimpleToggleFunction("shakeAnimation")
+developmentLink.addEventListener("dblclick", shakeAnimationHandler)
+developmentLink.addEventListener("animationend", shakeAnimationHandler)
+
 function makeSimpleToggleFunction(className) {
   return function(event) {
     event.target.classList.toggle(className)
