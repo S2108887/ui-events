@@ -36,9 +36,17 @@ designLink.addEventListener('animationend', jumpHandler)
 
 const frontendLink = document.querySelector('a[href="#frontend"]')
 
-frontendLink.addEventListener("click", scaleAnimationHandler);
-frontendLink.addEventListener("animationend", scaleAnimationHandler);
+const scaleAnimationHandler = makeSimpleToggleFunction("scaleAnimation")
+frontendLink.addEventListener("click", scaleAnimationHandler)
+frontendLink.addEventListener("animationend", scaleAnimationHandler)
 
-function scaleAnimationHandler() {
-  frontendLink.classList.toggle("scaleAnimation")
+const andLink = document.querySelector('a[href="#and"]')
+const translateAnimationHandler = makeSimpleToggleFunction("translateAnimation")
+andLink.addEventListener("click", translateAnimationHandler)
+andLink.addEventListener("animationend", translateAnimationHandler)
+
+function makeSimpleToggleFunction(className) {
+  return function(event) {
+    event.target.classList.toggle(className)
+  }
 }
