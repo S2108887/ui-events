@@ -111,7 +111,7 @@ function changeBackgroundViaKeyboardHandler(event) {
 
   const key = event.key;
   if (key.length > 1) {
-    //Het is waarschijnlijk geen getaltoets, maar iets als bijvoorbeeld de shifttoets.
+    //Het is waarschijnlijk geen lettertoets of cijfertoets, maar iets als bijvoorbeeld de shifttoets.
     return
   }
 
