@@ -313,3 +313,10 @@ a[href="#interface"] {
     scale: 10;
   }
 }
+
+a[href="#events"] {
+  transition: font-size 0.5s;
+  --font-size-scale: 1;
+
+  font-size: calc(var(--_font-size-scale)*2rem);
+}

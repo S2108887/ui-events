@@ -133,13 +133,46 @@ function computeHue(codePoint) {
 
 //Interactie bij kopje "Interface"
 const interfaceLink = document.querySelector('a[href="#interface"]')
-interfaceLink.addEventListener("keydown", function(event) {
+interfaceLink.addEventListener("keydown", function (event) {
   interfaceLink.classList.add("grow")
 })
 
-interfaceLink.addEventListener("keyup", function(event) {
+interfaceLink.addEventListener("keyup", function (event) {
   interfaceLink.classList.remove("grow")
 })
+
+//Interactie bij kopje "Events"
+const PHI = (1 + Math.sqrt(5))/2; //gulden snede
+const eventsLink = document.querySelector('a[href="#events"]')
+eventsLink.addEventListener("wheel", changeFontSizeViaScrollHandler)
+let ignoreScrollEvents = false;
+let scrollNumber = 0;
+
+function changeFontSizeViaScrollHandler(event) {
+  //Dit voorkomt dat de pagina scrollt wanneer je scrollt op het kopje events.
+  event.preventDefault()
+
+  if (ignoreScrollEvents) {
+    return
+  }
+
+
+  changeFontSizeViaScroll(event)
+  ignoreScrollEvents = true;
+
+  setTimeout(() => {
+    ignoreScrollEvents = false;
+
+  }, 200)
+
+}
+
+function changeFontSizeViaScroll(event) {
+  const increment = Math.sign(event.deltaY)
+  scrollNumber = scrollNumber + increment;
+  const fontSizeScale = Math.pow(PHI, scrollNumber)
+  eventsLink.style.setProperty("--_font-size-scale", "" + fontSizeScale);
+}
 
 
 function makeSimpleToggleFunction(className) {
