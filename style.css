@@ -212,7 +212,9 @@ a[href="#design"] {
 }
 
 @keyframes stomp {
-  0%, 100% {
+
+  0%,
+  100% {
     translate: 0 0;
   }
 
@@ -301,4 +303,13 @@ a[href="#user"]:focus {
   background-color: hsl(var(--_hue) 100% 35%);
   color: white;
 
+}
+
+a[href="#interface"] {
+  transition: scale 10s;
+  scale: 1;
+
+  &.grow {
+    scale: 10;
+  }
 }

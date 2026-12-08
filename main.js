@@ -131,6 +131,16 @@ function computeHue(codePoint) {
   return 360 / (CODE_POINT_Z - CODE_POINT_A + 1) * (codePoint - CODE_POINT_A)
 }
 
+//Interactie bij kopje "Interface"
+const interfaceLink = document.querySelector('a[href="#interface"]')
+interfaceLink.addEventListener("keydown", function(event) {
+  interfaceLink.classList.add("grow")
+})
+
+interfaceLink.addEventListener("keyup", function(event) {
+  interfaceLink.classList.remove("grow")
+})
+
 
 function makeSimpleToggleFunction(className) {
   return function (event) {
