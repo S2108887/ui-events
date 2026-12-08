@@ -57,7 +57,7 @@ sprint5Link.addEventListener("blur", colorAnimationHandler)
 const userFlowLink = document.querySelector('[href="#user-flow"]')
 const otherLinks = document.querySelectorAll('a:not([href="#user-flow"])')
 
-userFlowLink.addEventListener("click", stompStartAction) //TODO: het moet op een andere event.
+userFlowLink.addEventListener("mousemove", stompStartAction)
 userFlowLink.addEventListener("animationend", makeAnimationStopHandler("stomp", stompEndAction))
 
 const fallEndHandler = makeSimpleToggleFunction("fallAnimation")
