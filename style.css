@@ -295,7 +295,7 @@ a[href="#flow"] {
   }
 }
 
-a[href="#user"] {
+a[href="#user"]:focus {
   --_hue: 0deg;
 
   background-color: hsl(var(--_hue) 100% 35%);
