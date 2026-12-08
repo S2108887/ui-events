@@ -50,6 +50,12 @@ const shakeAnimationHandler = makeSimpleToggleFunction("shakeAnimation")
 developmentLink.addEventListener("dblclick", shakeAnimationHandler)
 developmentLink.addEventListener("animationend", shakeAnimationHandler)
 
+const sprint5Link = document.querySelector('a[href="#sprint-5"]')
+const colorAnimationHandler = makeSimpleToggleFunction("rainbowAnimation")
+sprint5Link.addEventListener("focus", colorAnimationHandler)
+sprint5Link.addEventListener("blur", colorAnimationHandler)
+
+
 function makeSimpleToggleFunction(className) {
   return function(event) {
     event.target.classList.toggle(className)

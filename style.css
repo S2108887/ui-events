@@ -109,7 +109,9 @@ a[href="#design"] {
 /* Hieronder komen jouw animaties en stijlen */
 
 @keyframes scale {
-  0%, 100% {
+
+  0%,
+  100% {
     scale: 1 1;
   }
 
@@ -127,19 +129,24 @@ a[href="#design"] {
 }
 
 @keyframes translate {
-  0%, 100% {
+
+  0%,
+  100% {
     translate: 0 0;
   }
 
-  12.5%, 87.5% {
+  12.5%,
+  87.5% {
     translate: 6rem 6rem;
   }
 
-  25%, 75% {
+  25%,
+  75% {
     translate: 0 12rem;
   }
 
-  37.5%, 62.5% {
+  37.5%,
+  62.5% {
     translate: 6rem 18rem;
   }
 
@@ -155,7 +162,10 @@ a[href="#design"] {
 }
 
 @keyframes shake {
-  0%, 100%, 50% {
+
+  0%,
+  100%,
+  50% {
     rotate: 0deg;
   }
 
@@ -165,5 +175,24 @@ a[href="#design"] {
 
   75% {
     rotate: -45deg;
+  }
+}
+
+.rainbowAnimation {
+  background-image: repeating-linear-gradient(45deg in oklch longer hue,
+      red,
+      red 50%);
+  background-size: 200% 200%;
+  background-position: bottom left;
+
+  animation-name: rainbow;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+@keyframes rainbow {
+  100% {
+    background-position: right top;
   }
 }
