@@ -95,6 +95,12 @@ const rotateHandler = makeSimpleToggleFunction("rotateAnimation")
 theLink.addEventListener("mouseout", rotateHandler)
 theLink.addEventListener("animationend", makeAnimationStopHandler("rotate", rotateHandler))
 
+const flowLink = document.querySelector('a[href="#flow"]')
+const flipHandler = makeSimpleToggleFunction("flipped")
+flowLink.addEventListener("mousedown", flipHandler)
+flowLink.addEventListener("mouseup", flipHandler)
+
+
 function makeSimpleToggleFunction(className) {
   return function (event) {
     event.target.classList.toggle(className)

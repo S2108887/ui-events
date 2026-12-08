@@ -276,3 +276,21 @@ a[href="#design"] {
   }
 
 }
+
+a[href="#flow"] {
+  transition: rotate 0.5s;
+}
+
+.flipped {
+  rotate: 180deg;
+}
+
+@keyframes flip {
+  0% {
+    rotate: 0deg;
+  }
+
+  100% {
+    rotate: 180deg;
+  }
+}
