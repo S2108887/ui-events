@@ -211,14 +211,6 @@ a[href="#design"] {
 
 }
 
-a[href="#user-flow"] {
-  
-
-  /* animation-name: shake, translate;
-  animation-duration: 1s, 5s;
-  animation-delay: 0s, 1s; */
-}
-
 @keyframes stomp {
   0%, 100% {
     translate: 0 0;
