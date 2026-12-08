@@ -260,3 +260,19 @@ a[href="#design"] {
   }
 
 }
+
+.rotateAnimation {
+  animation-name: rotate;
+  animation-duration: 1s;
+}
+
+@keyframes rotate {
+  0% {
+    rotate: 0deg;
+  }
+
+  100% {
+    rotate: 1turn;
+  }
+
+}

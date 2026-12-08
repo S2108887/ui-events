@@ -90,6 +90,11 @@ function changeFixLinkTekstHandler() {
   }
 }
 
+const theLink = document.querySelector('a[href="#the"]')
+const rotateHandler = makeSimpleToggleFunction("rotateAnimation")
+theLink.addEventListener("mouseout", rotateHandler)
+theLink.addEventListener("animationend", makeAnimationStopHandler("rotate", rotateHandler))
+
 function makeSimpleToggleFunction(className) {
   return function (event) {
     event.target.classList.toggle(className)
