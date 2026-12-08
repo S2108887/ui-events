@@ -101,6 +101,38 @@ flowLink.addEventListener("mousedown", flipHandler)
 flowLink.addEventListener("mouseup", flipHandler)
 
 
+const CODE_POINT_A = 97
+const CODE_POINT_Z = 122
+
+const userLink = document.querySelector('a[href="#user"]')
+userLink.addEventListener("keyup", changeBackgroundViaKeyboardHandler)
+
+function changeBackgroundViaKeyboardHandler(event) {
+
+  const key = event.key;
+  if (key.length > 1) {
+    //Het is waarschijnlijk geen getaltoets, maar iets als bijvoorbeeld de shifttoets.
+    return
+  }
+
+  const codePoint = event.key.toLowerCase().codePointAt(0)
+
+  if (codePoint > CODE_POINT_Z || codePoint < CODE_POINT_A) {
+    //Het was geen lettertoets.
+    return
+  }
+
+  const hue = computeHue(codePoint)
+  console.log(`key: ${key}; hue: ${hue}`)
+  userLink.setAttribute("style", `--_hue: ${hue}deg;`)
+
+}
+
+function computeHue(codePoint) {
+  return 360 / (CODE_POINT_Z - CODE_POINT_A + 1) * (codePoint - CODE_POINT_A)
+}
+
+
 function makeSimpleToggleFunction(className) {
   return function (event) {
     event.target.classList.toggle(className)

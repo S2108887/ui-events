@@ -294,3 +294,11 @@ a[href="#flow"] {
     rotate: 180deg;
   }
 }
+
+a[href="#user"] {
+  --_hue: 0deg;
+
+  background-color: hsl(var(--_hue) 100% 35%);
+  color: white;
+
+}
