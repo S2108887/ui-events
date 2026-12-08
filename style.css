@@ -196,3 +196,75 @@ a[href="#design"] {
     background-position: right top;
   }
 }
+
+.stompAnimation {
+  animation-name: stomp;
+  animation-duration: 0.5s;
+
+}
+
+.fallAnimation {
+  animation-name: stomp;
+  animation-duration: 0.5s;
+
+  animation-iteration-count: 1;
+
+}
+
+a[href="#user-flow"] {
+  
+
+  /* animation-name: shake, translate;
+  animation-duration: 1s, 5s;
+  animation-delay: 0s, 1s; */
+}
+
+@keyframes stomp {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  70% {
+    translate: 0 -2rem;
+  }
+}
+
+.fallAnimation {
+  animation-name: fall;
+  animation-duration: 2s;
+  animation-iteration-count: 1;
+  --_translation: random(0rem, 5rem) random(40rem, 60rem);
+  --_rotation: random(-180deg, 180deg);
+}
+
+@keyframes fall {
+  0% {
+    translate: 0 0;
+    opacity: 1;
+  }
+
+  25% {
+    translate: var(--_translation);
+    opacity: 1;
+    rotate: var(--_rotation);
+  }
+
+  50% {
+    translate: var(--_translation);
+    opacity: 0;
+    rotate: var(--_rotation);
+  }
+
+  75% {
+    translate: 0 0;
+    opacity: 0;
+    rotate: 0deg;
+  }
+
+  100% {
+    translate: 0 0;
+    opacity: 1;
+    rotate: 0deg;
+  }
+
+}

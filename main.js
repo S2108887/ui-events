@@ -17,7 +17,7 @@ function jumpHandler() {
 
 // Extraatje, waardoor de class weer weggehaald wordt zodra de animatie afgelopen is
 // Dit is trouwens geen UIEvent, maar een AnimationEvent
-designLink.addEventListener('animationend', jumpHandler)
+designLink.addEventListener('animationend', makeAnimationStopHandler("jump", jumpHandler))
 
 
 
@@ -35,29 +35,63 @@ designLink.addEventListener('animationend', jumpHandler)
 // scaleLink.classList.toggle...
 
 const frontendLink = document.querySelector('a[href="#frontend"]')
-
 const scaleAnimationHandler = makeSimpleToggleFunction("scaleAnimation")
 frontendLink.addEventListener("click", scaleAnimationHandler)
-frontendLink.addEventListener("animationend", scaleAnimationHandler)
+frontendLink.addEventListener("animationend", makeAnimationStopHandler("scale", scaleAnimationHandler))
 
 const andLink = document.querySelector('a[href="#and"]')
 const translateAnimationHandler = makeSimpleToggleFunction("translateAnimation")
 andLink.addEventListener("click", translateAnimationHandler)
-andLink.addEventListener("animationend", translateAnimationHandler)
+andLink.addEventListener("animationend", makeAnimationStopHandler("translate", translateAnimationHandler))
 
 const developmentLink = document.querySelector('a[href="#development"]')
 const shakeAnimationHandler = makeSimpleToggleFunction("shakeAnimation")
 developmentLink.addEventListener("dblclick", shakeAnimationHandler)
-developmentLink.addEventListener("animationend", shakeAnimationHandler)
+developmentLink.addEventListener("animationend", makeAnimationStopHandler("shake", shakeAnimationHandler))
 
 const sprint5Link = document.querySelector('a[href="#sprint-5"]')
 const colorAnimationHandler = makeSimpleToggleFunction("rainbowAnimation")
 sprint5Link.addEventListener("focus", colorAnimationHandler)
 sprint5Link.addEventListener("blur", colorAnimationHandler)
 
+const userFlowLink = document.querySelector('[href="#user-flow"]')
+const otherLinks = document.querySelectorAll('a:not([href="#user-flow"])')
+
+userFlowLink.addEventListener("click", stompStartAction) //TODO: het moet op een andere event.
+userFlowLink.addEventListener("animationend", makeAnimationStopHandler("stomp", stompEndAction))
+
+const fallEndHandler = makeSimpleToggleFunction("fallAnimation")
+for (const el of otherLinks) {
+  el.addEventListener("animationend", makeAnimationStopHandler("fall", fallEndHandler))
+}
+
+function stompStartAction() {
+  userFlowLink.classList.add("stompAnimation")
+}
+
+function stompEndAction() {
+  userFlowLink.classList.remove("stompAnimation")
+  for (const link of otherLinks) {
+    link.classList.add("fallAnimation")
+  }
+
+}
+
+
+
 
 function makeSimpleToggleFunction(className) {
-  return function(event) {
+  return function (event) {
     event.target.classList.toggle(className)
   }
+}
+
+function makeAnimationStopHandler(animationName, secondHandler) {
+  //Als de animatie-naam gelijk is aan animationName, voer dan secondHandler uit.
+  return function (event) {
+    if (event.animationName === animationName) {
+      secondHandler(event)
+    }
+  }
+
 }
