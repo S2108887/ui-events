@@ -320,3 +320,23 @@ a[href="#events"] {
 
   font-size: calc(var(--_font-size-scale)*2rem);
 }
+
+@property --circle-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+a[href="#interaction"] {
+  --_circle-position: 50% 50%;
+
+  background-image: radial-gradient(1rem 1rem at var(--_circle-position),
+      var(--circle-color) 0% 100%,
+      transparent calc(100% + 0.5px));
+
+  transition: --circle-color 0.5s;
+
+  &:hover {
+    --circle-color: red;
+  }
+}

@@ -148,6 +148,18 @@ eventsLink.addEventListener("wheel", changeFontSizeViaScrollHandler)
 let ignoreScrollEvents = false;
 let scrollNumber = 0;
 
+//Interactie bij kopje "Interaction"
+const interactionLink = document.querySelector('a[href="#interaction"]')
+interactionLink.addEventListener("mousemove", controlCirclePositionViaMouseHandler)
+
+function controlCirclePositionViaMouseHandler(event) {
+  const x = event.offsetX;
+  const y = event.offsetY;
+
+  interactionLink.style.setProperty("--_circle-position", `${x}px ${y}px`)
+
+}
+
 function changeFontSizeViaScrollHandler(event) {
   //Dit voorkomt dat de pagina scrollt wanneer je scrollt op het kopje events.
   event.preventDefault()
@@ -155,7 +167,6 @@ function changeFontSizeViaScrollHandler(event) {
   if (ignoreScrollEvents) {
     return
   }
-
 
   changeFontSizeViaScroll(event)
   ignoreScrollEvents = true;
