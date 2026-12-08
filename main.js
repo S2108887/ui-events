@@ -77,8 +77,18 @@ function stompEndAction() {
 
 }
 
+const fixLink = document.querySelector('a[href="#fix"]')
+fixLink.addEventListener("mouseover", changeFixLinkTekstHandler)
 
-
+function changeFixLinkTekstHandler() {
+  const text = fixLink.textContent;
+  if (text === "fix") {
+    fixLink.textContent = "hoi"
+  }
+  else {
+    fixLink.textContent = "fix"
+  }
+}
 
 function makeSimpleToggleFunction(className) {
   return function (event) {
