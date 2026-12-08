@@ -34,26 +34,31 @@ designLink.addEventListener('animationend', makeAnimationStopHandler("jump", jum
 // Stap 3: (Callback functie met) classList (.toggle(), .add(), etc.)
 // scaleLink.classList.toggle...
 
+//Interactie bij kopje "Frontend"
 const frontendLink = document.querySelector('a[href="#frontend"]')
 const scaleAnimationHandler = makeSimpleToggleFunction("scaleAnimation")
 frontendLink.addEventListener("click", scaleAnimationHandler)
 frontendLink.addEventListener("animationend", makeAnimationStopHandler("scale", scaleAnimationHandler))
 
+//Interactie bij kopje "&"
 const andLink = document.querySelector('a[href="#and"]')
 const translateAnimationHandler = makeSimpleToggleFunction("translateAnimation")
 andLink.addEventListener("click", translateAnimationHandler)
 andLink.addEventListener("animationend", makeAnimationStopHandler("translate", translateAnimationHandler))
 
+//Interactie bij kopje "Development"
 const developmentLink = document.querySelector('a[href="#development"]')
 const shakeAnimationHandler = makeSimpleToggleFunction("shakeAnimation")
 developmentLink.addEventListener("dblclick", shakeAnimationHandler)
 developmentLink.addEventListener("animationend", makeAnimationStopHandler("shake", shakeAnimationHandler))
 
+//Interactie bij kopje "Sprint 5"
 const sprint5Link = document.querySelector('a[href="#sprint-5"]')
 const colorAnimationHandler = makeSimpleToggleFunction("rainbowAnimation")
 sprint5Link.addEventListener("focus", colorAnimationHandler)
 sprint5Link.addEventListener("blur", colorAnimationHandler)
 
+//Interactie bij kopje "User flow"
 const userFlowLink = document.querySelector('[href="#user-flow"]')
 const otherLinks = document.querySelectorAll('a:not([href="#user-flow"])')
 
@@ -64,6 +69,52 @@ const fallEndHandler = makeSimpleToggleFunction("fallAnimation")
 for (const el of otherLinks) {
   el.addEventListener("animationend", makeAnimationStopHandler("fall", fallEndHandler))
 }
+
+//Interactie bij kopje "fixLink"
+const fixLink = document.querySelector('a[href="#fix"]')
+fixLink.addEventListener("mouseover", changeFixLinkTekstHandler)
+
+//Interactie bij kopje "The"
+const theLink = document.querySelector('a[href="#the"]')
+const rotateHandler = makeSimpleToggleFunction("rotateAnimation")
+theLink.addEventListener("mouseout", rotateHandler)
+theLink.addEventListener("animationend", makeAnimationStopHandler("rotate", rotateHandler))
+
+//Interactie bij kopje "Flow"
+const flowLink = document.querySelector('a[href="#flow"]')
+const flipHandler = makeSimpleToggleFunction("flipped")
+flowLink.addEventListener("mousedown", flipHandler)
+flowLink.addEventListener("mouseup", flipHandler)
+
+//Interactie bij kopje "User"
+const CODE_POINT_A = 97
+const CODE_POINT_Z = 122
+
+const userLink = document.querySelector('a[href="#user"]')
+userLink.addEventListener("keyup", changeBackgroundViaKeyboardHandler)
+
+//Interactie bij kopje "Interface"
+const interfaceLink = document.querySelector('a[href="#interface"]')
+interfaceLink.addEventListener("keydown", function (event) {
+  interfaceLink.classList.add("grow")
+})
+
+interfaceLink.addEventListener("keyup", function (event) {
+  interfaceLink.classList.remove("grow")
+})
+
+//Interactie bij kopje "Events"
+const PHI = (1 + Math.sqrt(5))/2; //gulden snede
+const eventsLink = document.querySelector('a[href="#events"]')
+eventsLink.addEventListener("wheel", changeFontSizeViaScrollHandler)
+let ignoreScrollEvents = false;
+let scrollNumber = 0;
+
+//Interactie bij kopje "Interaction"
+const interactionLink = document.querySelector('a[href="#interaction"]')
+interactionLink.addEventListener("mousemove", controlCirclePositionViaMouseHandler)
+
+//Functies
 
 function stompStartAction() {
   userFlowLink.classList.add("stompAnimation")
@@ -77,9 +128,6 @@ function stompEndAction() {
 
 }
 
-const fixLink = document.querySelector('a[href="#fix"]')
-fixLink.addEventListener("mouseover", changeFixLinkTekstHandler)
-
 function changeFixLinkTekstHandler() {
   const text = fixLink.textContent;
   if (text === "fix") {
@@ -89,23 +137,6 @@ function changeFixLinkTekstHandler() {
     fixLink.textContent = "fix"
   }
 }
-
-const theLink = document.querySelector('a[href="#the"]')
-const rotateHandler = makeSimpleToggleFunction("rotateAnimation")
-theLink.addEventListener("mouseout", rotateHandler)
-theLink.addEventListener("animationend", makeAnimationStopHandler("rotate", rotateHandler))
-
-const flowLink = document.querySelector('a[href="#flow"]')
-const flipHandler = makeSimpleToggleFunction("flipped")
-flowLink.addEventListener("mousedown", flipHandler)
-flowLink.addEventListener("mouseup", flipHandler)
-
-
-const CODE_POINT_A = 97
-const CODE_POINT_Z = 122
-
-const userLink = document.querySelector('a[href="#user"]')
-userLink.addEventListener("keyup", changeBackgroundViaKeyboardHandler)
 
 function changeBackgroundViaKeyboardHandler(event) {
 
@@ -130,27 +161,6 @@ function changeBackgroundViaKeyboardHandler(event) {
 function computeHue(codePoint) {
   return 360 / (CODE_POINT_Z - CODE_POINT_A + 1) * (codePoint - CODE_POINT_A)
 }
-
-//Interactie bij kopje "Interface"
-const interfaceLink = document.querySelector('a[href="#interface"]')
-interfaceLink.addEventListener("keydown", function (event) {
-  interfaceLink.classList.add("grow")
-})
-
-interfaceLink.addEventListener("keyup", function (event) {
-  interfaceLink.classList.remove("grow")
-})
-
-//Interactie bij kopje "Events"
-const PHI = (1 + Math.sqrt(5))/2; //gulden snede
-const eventsLink = document.querySelector('a[href="#events"]')
-eventsLink.addEventListener("wheel", changeFontSizeViaScrollHandler)
-let ignoreScrollEvents = false;
-let scrollNumber = 0;
-
-//Interactie bij kopje "Interaction"
-const interactionLink = document.querySelector('a[href="#interaction"]')
-interactionLink.addEventListener("mousemove", controlCirclePositionViaMouseHandler)
 
 function controlCirclePositionViaMouseHandler(event) {
   const x = event.offsetX;
