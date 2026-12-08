@@ -123,7 +123,6 @@ function changeBackgroundViaKeyboardHandler(event) {
   }
 
   const hue = computeHue(codePoint)
-  console.log(`key: ${key}; hue: ${hue}`)
   userLink.setAttribute("style", `--_hue: ${hue}deg;`)
 
 }
